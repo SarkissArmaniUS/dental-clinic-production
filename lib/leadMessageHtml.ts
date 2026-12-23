@@ -16,7 +16,7 @@ export const intlPhone = (p: string) => {
     return d.startsWith("380") ? d : d.startsWith("0") ? "38" + d : d;
 };
 
-// "2026-11-24" + "Ранок 9–12" → "вт, 24 листопада · Ранок 9–12"
+// e.g. date "2026-11-24" + period label → formatted date and period
 export const when = (l: Lead) => {
     if (!l.date) return "";
     try {

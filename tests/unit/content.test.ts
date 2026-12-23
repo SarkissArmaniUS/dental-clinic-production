@@ -3,7 +3,7 @@ import { content } from "@/lib/content";
 import { ui } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
-// Значення, що зберігаються в заявках (concerns, topics, periods, категорії FAQ), мають бути однаковими в обох мовах
+// stored form values (concerns, topics, periods, FAQ categories) must match in both languages
 const keysOf = (pairs: string[][]) => pairs.map(([value]) => value);
 
 describe("UI strings", () => {

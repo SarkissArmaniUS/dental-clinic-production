@@ -17,10 +17,10 @@ export const metadata: Metadata = {
   description,
   keywords: ["dentist Poltava", "dental clinic Poltava", "dental implants Poltava", "caries treatment Poltava", "teeth whitening Poltava", "pediatric dentistry Poltava"],
   alternates: {
-    canonical: "/en",
-    languages: { "uk-UA": "/", "en-US": "/en", "x-default": "/" },
+    canonical: "/",
+    languages: { "en-US": "/", "uk-UA": "/uk", "x-default": "/" },
   },
-  openGraph: { type: "website", locale: "en_US", alternateLocale: ["uk_UA"], url: "/en", siteName: site.name, title, description, images: [{ url: "/logo.png", width: 512, height: 512, alt: "Sarkisian Dental Clinic" }] },
+  openGraph: { type: "website", locale: "en_US", alternateLocale: ["uk_UA"], url: "/", siteName: site.name, title, description, images: [{ url: "/logo.png", width: 512, height: 512, alt: "Sarkisian Dental Clinic" }] },
   twitter: { card: "summary", title, description, images: ["/logo.png"] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };

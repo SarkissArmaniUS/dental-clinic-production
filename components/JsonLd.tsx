@@ -11,7 +11,7 @@ export default function JsonLd({ locale }: { locale: Locale }) {
       "@type": ["Dentist", "LocalBusiness"],
       "@id": `${site.url}/#clinic`,
       name: site.name,
-      url: locale === "uk" ? site.url : `${site.url}/en`,
+      url: locale === "en" ? site.url : `${site.url}/uk`,
       inLanguage: lang,
       image: `${site.url}/logo.png`,
       logo: `${site.url}/logo.png`,

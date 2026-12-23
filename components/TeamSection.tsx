@@ -31,7 +31,7 @@ export default function TeamSection({ locale }: { locale: Locale }) {
         <h2 data-reveal className="mt-2 font-display text-4xl font-bold tracking-[-0.04em] sm:text-6xl">{t.teamH2a} <span className="text-tide">{t.teamH2b}</span></h2>
         <p data-reveal className="mt-4 max-w-xl text-fg/65">{t.teamSub}</p>
 
-        {/* Два лікарі в однакових картках; другий зсунутий вниз для ритму */}
+        {/* Two doctors in equal cards; the second is offset down for rhythm */}
         <ul className="mt-14 grid gap-8 md:grid-cols-2 md:gap-12">
           {team.map((m, i) => (
             <li key={m.name + i} data-reveal style={{ "--d": `${i * 0.15}s` } as React.CSSProperties} className={i % 2 === 1 ? "md:mt-24" : ""}>

@@ -24,7 +24,7 @@ export async function sendTelegram(l: Lead) {
   console.log("Sent Telegram message");
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- отправка письма временно закомментирована
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- email sending is temporarily disabled
 export async function sendEmail(l: Lead) {
   const { RESEND_API_KEY, LEAD_EMAIL_TO, LEAD_EMAIL_FROM } = process.env;
   if (!RESEND_API_KEY || !LEAD_EMAIL_TO || !LEAD_EMAIL_FROM) return;

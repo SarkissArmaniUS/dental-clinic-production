@@ -32,7 +32,7 @@
 :root { --intro-hold: 1.8s; --intro: 0s; }
 html[data-intro] { --intro: var(--intro-hold); }
 
-.sdc-preloader { display: none; --intro: 0s; } /* усередині прелоадера лого стартує одразу */
+.sdc-preloader { display: none; --intro: 0s; } /* logo starts immediately inside the preloader */
 html[data-intro] .sdc-preloader {
   display: flex;
   animation: preloaderOut 0.5s ease var(--intro-hold) forwards;
@@ -150,5 +150,5 @@ html.theme-anim *, html.theme-anim *::before { transition: background-color .4s,
   .sarkisian-shimmer { display: none; }
 }
 
-/* Переходи по якорях (#booking, #services…) не ховаються під фіксованим navbar */
+/* anchor jumps (#booking, #services) are not hidden under the fixed navbar */
 html { scroll-padding-top: 7rem; }

@@ -1,8 +1,8 @@
 "use client";
 import { useEffect } from "react";
 
-// Поява елементів при першому показі + легке зміщення карток при прокрутці.
-// Самі фони секцій (великі блоки) не анімуються.
+// Reveal elements on first view + slight card offset on scroll.
+// Section backgrounds (large blocks) are not animated.
 export default function ScrollFx() {
   useEffect(() => {
     const all = document.querySelectorAll("[data-reveal]");

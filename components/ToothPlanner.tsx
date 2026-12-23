@@ -8,7 +8,7 @@ const RX = 140, RY = 200, STEP = 164 / 15;
 const SIZE: [number, number][] = [[24, 20], [22, 20], [24, 24], [28, 24], [28, 24], [36, 32], [36, 32], [32, 28]];
 const rad = (d: number) => (d * Math.PI) / 180;
 
-// FDI: верх 18..11, 21..28; низ 48..41, 31..38. Лікар бачить правий бік пацієнта ліворуч.
+// FDI numbering: upper 18..11, 21..28; lower 48..41, 31..38. The doctor sees the patient's right side on the left.
 const order = (r: number, l: number, off: number) => [...Array(8)].map((_, i) => r * 10 + 8 - i).concat([...Array(8)].map((_, i) => l * 10 + 1 + i)).map((n, i) => {
   const a = off === 0 ? -82 + i * STEP : 262 - i * STEP;
   const k = i < 8 ? 8 - i : i - 7;

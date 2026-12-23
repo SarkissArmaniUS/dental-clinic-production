@@ -1,4 +1,4 @@
-// Адреса сторінок послуг. Ключ — icon з lib/content.ts (стабільний ідентифікатор послуги).
+// Service page URLs. Key is the icon from lib/content.ts (stable service id).
 import { content, type Service } from "./content";
 import type { Locale } from "./i18n";
 
@@ -21,7 +21,7 @@ export const serviceSlugs: Record<Locale, Record<string, string>> = {
   },
 };
 
-export const servicesBase: Record<Locale, string> = { uk: "/poslugy", en: "/en/services" };
+export const servicesBase: Record<Locale, string> = { uk: "/uk/poslugy", en: "/services" };
 
 export function servicePages(locale: Locale) {
   return content[locale].services.map((service) => ({ slug: serviceSlugs[locale][service.icon], service }));

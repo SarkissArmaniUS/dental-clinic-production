@@ -1,4 +1,4 @@
-// Контент сайта по мовах. Ключі (назви послуг-концернів, категорії FAQ) — українські: вони йдуть у заявки.
+// Site content per language. Keys (concern names, FAQ categories) are Ukrainian because they go into requests.
 import type { Locale } from "./i18n";
 
 export interface Service { title: string; icon: string; concern: string; text: string }
@@ -12,7 +12,7 @@ export interface Content {
   hours: string;
   services: Service[];
   steps: Step[];
-  // Пари [значення, підпис]
+  // Pairs [value, label]
   concerns: string[][];
   faqCats: string[][];
   faq: FaqItem[];

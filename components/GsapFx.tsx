@@ -4,19 +4,19 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 
-/** Уся GSAP-анімація сторінки в одному місці. Розмітка керується data-атрибутами:
- *  data-hero-line / data-hero-fade / data-hero-opacity — вступ першого екрана
- *  data-reveal (+ --d як затримка) — поява при скролі
- *  data-speed — паралакс · data-card — «розкриття» секції · data-count — лічильник
- *  data-magnetic — магнітні кнопки
- *  data-split — заголовок з'являється по рядках · data-zoom — фото «наїжджає» при скролі
- *  data-bglines / data-bgline — лінії фону (малюються й рухаються зі скролом) */
+/** All GSAP animation for the page in one place. Markup is driven by data attributes:
+ *  data-hero-line / data-hero-fade / data-hero-opacity — hero intro
+ *  data-reveal (+ --d as delay) — reveal on scroll
+ *  data-speed — parallax · data-card — section reveal · data-count — counter
+ *  data-magnetic — magnetic buttons
+ *  data-split — heading reveals line by line · data-zoom — photo zooms on scroll
+ *  data-bglines / data-bgline — background lines (draw and move on scroll) */
 export default function GsapFx() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger, SplitText);
     const q = <T extends HTMLElement = HTMLElement>(s: string) => gsap.utils.toArray<T>(s);
 
-    // підсвітка карток за курсором (CSS-змінні --mx/--my)
+    // card highlight that follows the cursor (CSS vars --mx/--my)
     const move = (e: PointerEvent) => {
       const t = (e.target as HTMLElement).closest<HTMLElement>("[data-spotlight]");
       if (!t) return;
@@ -29,14 +29,14 @@ export default function GsapFx() {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // 1. Вступ першого екрана
+      // 1. Hero intro
       gsap.timeline({ defaults: { ease: "power4.out" } })
         .from("[data-nav]", { y: -50, opacity: 0, duration: 1 }, 0)
         .fromTo("[data-hero-line]", { yPercent: 115, opacity: 1 }, { yPercent: 0, duration: 1.3, stagger: 0.14 }, 0.1)
         .fromTo("[data-hero-fade]", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.1 }, 0.7)
         .fromTo("[data-hero-opacity]", { opacity: 0 }, { opacity: 1, duration: 1.2, stagger: 0.2 }, 1.1);
 
-      // 2. Поява блоків при скролі
+      // 2. Reveal blocks on scroll
       q("[data-reveal]").forEach((el) => {
         const delay = parseFloat(getComputedStyle(el).getPropertyValue("--d")) || 0;
         gsap.fromTo(el, { opacity: 0, y: 44 }, {
@@ -45,13 +45,13 @@ export default function GsapFx() {
         });
       });
 
-      // 3. Паралакс плаваючих елементів у hero
+      // 3. Hero floating elements parallax
       q("[data-speed]").forEach((el) => {
         const s = parseFloat(el.dataset.speed ?? "0");
         gsap.to(el, { y: s * 800, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
       });
 
-      // 4. Секції трохи «виростають» при вході
+      // 4. Sections scale up slightly on enter
       q("[data-card]").forEach((el) => {
         gsap.fromTo(el, { scale: 0.94, transformOrigin: "50% 0%" }, {
           scale: 1, ease: "none",
@@ -59,7 +59,7 @@ export default function GsapFx() {
         });
       });
 
-      // 5. Лічильники
+      // 5. Counters
       q("[data-count]").forEach((el) => {
         const end = parseFloat(el.dataset.count ?? "0");
         const o = { v: 0 };
@@ -70,7 +70,7 @@ export default function GsapFx() {
         });
       });
 
-      // 6b. Заголовки: поява по рядках (SplitText)
+      // 6b. Headings reveal line by line (SplitText)
       const splits: { revert: () => void }[] = [];
       q("[data-split]").forEach((el) => {
         splits.push(SplitText.create(el, {
@@ -82,7 +82,7 @@ export default function GsapFx() {
         }));
       });
 
-      // 6c. Лінії фону: малюються зі скролом + легкий паралакс
+      // 6c. Background lines draw on scroll with slight parallax
       q<SVGSVGElement & HTMLElement>("[data-bglines]").forEach((svg) => {
         const sec = svg.closest("section") ?? svg.parentElement;
         gsap.fromTo(svg.querySelectorAll("[data-bgline]"), { strokeDashoffset: 1 }, {
@@ -92,12 +92,12 @@ export default function GsapFx() {
         gsap.fromTo(svg, { yPercent: -4 }, { yPercent: 4, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });
       });
 
-      // 6d. Фото команди: повільний zoom-out при скролі
+      // 6d. Team photo: slow zoom-out on scroll
       q("[data-zoom]").forEach((el) => {
         gsap.fromTo(el, { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom 35%", scrub: true } });
       });
 
-      // 7. Магнітні кнопки (тільки миша)
+      // 7. Magnetic buttons (mouse only)
       const cleanups: (() => void)[] = [];
       if (matchMedia("(pointer: fine)").matches) {
         q("[data-magnetic]").forEach((el) => {

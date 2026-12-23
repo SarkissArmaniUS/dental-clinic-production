@@ -10,7 +10,7 @@ import ServicesSection from "@/components/ServicesSection";
 import TeamSection from "@/components/TeamSection";
 import ConcernMenu from "@/components/ConcernMenu";
 import SiteNotice from "@/components/SiteNotice";
-// Стара форма планувальника тимчасово закоментована (файл components/ToothPlanner.tsx залишено)
+// Old planner form is temporarily commented out (components/ToothPlanner.tsx is kept)
 // import ToothPlanner from "@/components/ToothPlanner";
 import { site } from "@/lib/site";
 import { content } from "@/lib/content";
@@ -23,7 +23,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
       <JsonLd locale={locale} />
-      <SiteNotice locale={locale} />
+      <SiteNotice />
       <ScrollFx />
       <Header locale={locale} />
       <div className="relative">
@@ -89,11 +89,11 @@ export default function HomePage({ locale }: { locale: Locale }) {
 
         <section id="planner" className="mx-3 mt-3 rounded-[2.5rem] bg-foam py-24">
           <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-16">
-            {/* Закріплена картка зліва: при прокрутці меню справа карточка стоїть на місці */}
+            {/* Sticky card on the left: stays in place while the menu on the right scrolls */}
             <aside className="order-2 rounded-[2rem] bg-ink p-8 text-white ring-1 ring-white/10 sm:p-10 lg:sticky lg:top-8 lg:order-1">
               <h2 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{t.processH2a} <span className="text-btn">{t.processH2b}</span></h2>
               <ol className="relative mt-10 space-y-9">
-                {/* Лінія-таймлайн, що з’єднує кроки від першого до останнього */}
+                {/* Timeline line connecting the steps */}
                 <span aria-hidden="true" className="absolute left-[17px] top-5 bottom-5 w-px bg-gradient-to-b from-btn via-white/30 to-transparent" />
                 {steps.map((s, i) => (
                   <li key={s.title} data-reveal style={{ "--d": `${i * 0.12}s` } as React.CSSProperties} className="relative pl-11">
@@ -108,7 +108,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
             <div className="order-1 lg:order-2">
               <h2 data-reveal className="font-display text-4xl font-bold tracking-[-0.04em] sm:text-6xl">{t.plannerH2a} <span className="text-tide">{t.plannerH2b}</span></h2>
               <p data-reveal className="mt-3 max-w-xl text-fg/65">{t.plannerSub}</p>
-              {/* Стара форма (тимчасово закоментована):
+              {/* Old form (temporarily commented out):
               <div data-reveal className="mt-10"><ToothPlanner locale={locale} /></div>
               */}
               <div data-reveal className="mt-10"><ConcernMenu locale={locale} /></div>

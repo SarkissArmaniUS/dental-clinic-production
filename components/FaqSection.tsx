@@ -5,7 +5,7 @@ import { ui } from "@/lib/i18n";
 import { content } from "@/lib/content";
 import { site } from "@/lib/site";
 
-const ALL = "Усі"; // внутрішній ключ категорії «Усі» (однаковий для всіх мов)
+const ALL = "Усі"; // internal key for the "All" category, same in all languages
 
 export default function FaqSection({ locale }: { locale: Locale }) {
   const t = ui[locale];
@@ -19,7 +19,7 @@ export default function FaqSection({ locale }: { locale: Locale }) {
   return (
     <section id="faq" className="bg-page py-24">
       <div className="mx-auto grid max-w-6xl items-start gap-6 px-5 lg:grid-cols-[minmax(0,1fr)_380px]">
-        {/* Блок 1: закріплена панель (розділи + підпис). На десктопі справа і не рухається, поки гортається весь список */}
+        {/* Block 1: sticky panel with categories. Stays in place on desktop while the list scrolls */}
         <aside data-reveal className="rounded-[2rem] bg-contact p-8 text-white ring-1 ring-white/10 lg:sticky lg:top-8 lg:order-2">
           <p className="text-sm text-white/55">{t.faqLabel}</p>
           <h2 className="mt-2 font-display text-4xl font-bold tracking-[-0.04em] sm:text-5xl">{t.faqH2a} <span className="text-mint">{t.faqH2b}</span></h2>
@@ -42,7 +42,7 @@ export default function FaqSection({ locale }: { locale: Locale }) {
           </div>
         </aside>
 
-        {/* Блок 2: список питань */}
+        {/* Block 2: question list */}
         <div data-reveal className="lg:order-1">
           <ul className="space-y-3">
             {list.map((f, i) => {

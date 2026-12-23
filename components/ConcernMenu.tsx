@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 type ApiResponse = { ok?: boolean; error?: string };
 
-// Простe меню: що турбує → верх/низ щелепи → контакти. Заявка йде як source "planner".
+// Simple menu: concern → upper/lower jaw → contacts. Request is sent with source "planner".
 export default function ConcernMenu({ locale }: { locale: Locale }) {
   const tr = ui[locale];
   const concerns = content[locale].concerns;
@@ -18,7 +18,7 @@ export default function ConcernMenu({ locale }: { locale: Locale }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
-  // Кнопка «Записатися» в послугах передає сюди обрану проблему
+  // The book button in services passes the selected concern here
   useEffect(() => {
     const h = (e: Event) => setPicked((p) => { const c = (e as CustomEvent<string>).detail; return p.includes(c) ? p : [...p, c]; });
     window.addEventListener("concern", h);

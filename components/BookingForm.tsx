@@ -6,7 +6,7 @@ type ApiResponse = { ok?: boolean; error?: string };
 type Tr = (typeof ui)["uk"];
 
 const parse = (s: string) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
-// Підпис вибраної дати: значення періоду зберігається українським ключем, на екрані — підпис мови
+// Selected date label: the period is stored as a Ukrainian key, shown in the current language
 const label = (s: string, period: string, tr: Tr) => {
   const d = parse(s);
   const periodLabel = tr.periods.find(([v]) => v === period)?.[1] ?? "";
@@ -14,7 +14,7 @@ const label = (s: string, period: string, tr: Tr) => {
   return tr.dateLabel(tr.weekdaysShort[d.getDay()], d.getDate(), tr.monthsGen[d.getMonth()], word);
 };
 
-/* Календар тимчасово вимкнено: дати підтягнемо з clinicards.
+/* Calendar temporarily disabled: dates will come from clinicards.
 function DatePicker({ date, period, setDate, setPeriod, fieldCls, tr }: { date: string; period: string; setDate: (v: string) => void; setPeriod: (v: string) => void; fieldCls: string; tr: Tr }) {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState(() => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), 1); });
@@ -83,7 +83,7 @@ function DatePicker({ date, period, setDate, setPeriod, fieldCls, tr }: { date: 
 export default function BookingForm({ locale }: { locale: Locale }) {
   const tr = ui[locale];
   const [sent, setSent] = useState<string | null>(null);
-  // Дата тимчасово вимкнена (див. закоментований календар), тому значення порожні
+  // Date is temporarily disabled (see the commented calendar), so values are empty
   const [date] = useState("");
   const [period] = useState("");
   const [sending, setSending] = useState(false);
@@ -112,7 +112,7 @@ export default function BookingForm({ locale }: { locale: Locale }) {
       });
       const json = (await res.json().catch(() => ({}))) as ApiResponse;
       if (!res.ok || !json.ok) {
-        // Серверні повідомлення про помилки — українською; для англійської показуємо загальний текст
+        // Server error messages are in Ukrainian; English shows a generic message
         setError(locale === "uk" ? (json.error ?? tr.errSend) : tr.errGeneric);
         return;
       }
@@ -140,7 +140,7 @@ export default function BookingForm({ locale }: { locale: Locale }) {
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="text-sm font-medium">{tr.bookNameLabel}<input name="name" required autoComplete="name" className={field + " mt-1"} placeholder={tr.bookNamePh} /></label>
             <label className="text-sm font-medium">{tr.bookPhoneLabel}<input name="phone" type="tel" required autoComplete="tel" className={field + " mt-1"} placeholder="+380" /></label>
-            {/* Дата тимчасово прибрана:
+            {/* Date temporarily removed:
 <div className="text-sm font-medium">{tr.bookDateLabel}<div className="mt-1"><DatePicker date={date} period={period} setDate={setDate} setPeriod={setPeriod} fieldCls={field} tr={tr} /></div></div>
             */}
             <label className="text-sm font-medium sm:col-span-2">{tr.bookTopicLabel}

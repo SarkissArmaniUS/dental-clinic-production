@@ -15,7 +15,7 @@ export default function Header({ locale }: { locale: Locale }) {
   const bar = useRef<HTMLDivElement>(null);
   const label = useRef<HTMLSpanElement>(null);
 
-  // Фіксований navbar: після прокрутки стає компактнішим і темнішим
+  // Fixed navbar: becomes more compact and darker after scrolling
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {

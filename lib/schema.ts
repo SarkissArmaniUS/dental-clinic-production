@@ -6,7 +6,7 @@ export const leadSchema = z.object({
   phone: z.string().trim().regex(/^\+?[\d\s()-]{9,18}$/, "Невірний номер телефону"),
   topic: z.string().trim().max(80).optional().default(""),
   date: z.string().trim().max(10).optional().default(""),   // YYYY-MM-DD
-  period: z.string().trim().max(40).optional().default(""), // "Ранок 9–12"
+  period: z.string().trim().max(40).optional().default(""), // e.g. "Morning 9-12"
   message: z.string().trim().max(1500).optional().default(""),
   website: z.string().max(0).optional(), // honeypot
 });

@@ -14,7 +14,7 @@ const PATHS: Record<Variant, string[]> = {
   grid,
 };
 
-/** Декоративні лінії фону. Малюються й рухаються разом зі скролом (GSAP, див. GsapFx). Колір задається через text-*. */
+/** Decorative background lines. Drawn and moved on scroll (GSAP, see GsapFx). Color is set via text-*. */
 export default function BgLines({ variant = "waves", flip = false, className = "text-tide/25" }: { variant?: Variant; flip?: boolean; className?: string }) {
   return (
     <svg data-bglines aria-hidden="true" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" fill="none"
