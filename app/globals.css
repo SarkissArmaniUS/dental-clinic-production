@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --c-page:#fff; --c-paper:#faf8f4; --c-foam:#f3efe6; --c-card:#fff; --c-fg:#0a0a0a; --c-ink:#0a0a0a;
+  --c-accent:#c9a35f; --c-deep:#8a6a2f; --c-btn:#c9a35f; --c-btnfg:#0a0a0a; --c-hover:#ecd9ab; --c-pale:#ecd9ab;
+  --c-hero:#0a0a0a; --c-herofg:#fff; --c-chip:rgba(255,255,255,.06); --c-contact:#0a0a0a;
+}
+[data-theme="dark"] {
+  --c-page:#050505; --c-paper:#141414; --c-foam:#1a1610; --c-card:#1b1b1b; --c-fg:#f3efe6; --c-ink:#0a0a0a;
+  --c-accent:#c9a35f; --c-deep:#c9a35f; --c-btn:#c9a35f; --c-btnfg:#0a0a0a; --c-hover:#ecd9ab; --c-pale:#ecd9ab;
+  --c-hero:#0a0a0a; --c-herofg:#fff; --c-chip:rgba(255,255,255,.06); --c-contact:#17140f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ink: var(--c-ink); --color-tide: var(--c-deep); --color-mint: var(--c-accent); --color-foam: var(--c-foam);
+  --color-paper: var(--c-paper); --color-page: var(--c-page); --color-card: var(--c-card); --color-fg: var(--c-fg);
+  --color-btn: var(--c-btn); --color-btnfg: var(--c-btnfg); --color-hover: var(--c-hover); --color-hero: var(--c-hero);
+  --color-herofg: var(--c-herofg); --color-chip: var(--c-chip); --color-contact: var(--c-contact);
+  --color-coral: var(--c-btn); --color-gold: var(--c-accent); --color-gold-pale: var(--c-pale);
+}
+@theme {
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-display: var(--font-onest), system-ui, sans-serif;
+}
+
+/* === Intro ===
+   --intro-hold: скільки секунд показується прелоадер (єдине місце для налаштування).
+   --intro: зсув, який додається до затримки КОЖНОЇ анімації сайту.
+   Без data-intro (повторний візит / reduced motion) зсув = 0s і прелоадера немає. */
+:root { --intro-hold: 1.8s; --intro: 0s; }
+html[data-intro] { --intro: var(--intro-hold); }
+
+.sdc-preloader { display: none; --intro: 0s; } /* усередині прелоадера лого стартує одразу */
+html[data-intro] .sdc-preloader {
+  display: flex;
+  animation: preloaderOut 0.5s ease var(--intro-hold) forwards;
+}
+@keyframes preloaderOut { to { opacity: 0; visibility: hidden; } }
+
+html { scroll-behavior: smooth; }
+body { background: var(--c-page); color: var(--c-fg); font-family: var(--font-sans); }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+.gold-text { background: linear-gradient(120deg, #0f6b73, #2fb3a8 55%, #0f6b73); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@keyframes draw { from { stroke-dashoffset: 1; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.draw path { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 3s cubic-bezier(.5,0,.2,1) calc(var(--intro) + .2s) forwards; }
+.fade-in { animation: fade 1.2s ease both; animation-delay: var(--intro); }
+@keyframes pop-in { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+.pop-in { animation: pop-in .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--intro) + var(--d, 0s)); }
+@media (prefers-reduced-motion: reduce) {
+  .draw path { opacity: 1; stroke-dashoffset: 0; animation: none; }
+  .fade-in, .pop-in { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .8s, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  [data-reveal].in { opacity: 1; transform: none; }
+}
+
+.font-display { letter-spacing: -0.02em; }
+
+input, select, textarea { color: var(--c-fg); }
+html.theme-anim *, html.theme-anim *::before { transition: background-color .4s, color .4s, border-color .4s, fill .4s !important; }
+
+@media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
+
+/* === Sarkisian Logo Animations === */
+.sarkisian-draw-main {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sarkisianDraw 1.35s cubic-bezier(0.16, 1, 0.3, 1) var(--intro) forwards;
+}
+
+.sarkisian-draw-flourish {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: sarkisianFlourish 0.75s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--intro) + 0.55s) forwards;
+}
+
+.sarkisian-shimmer {
+  stroke-dasharray: 0.16 1;
+  stroke-dashoffset: 0.16;
+  opacity: 0;
+  animation: sarkisianShimmer 3.6s ease-in-out calc(var(--intro) + 1.4s) infinite;
+}
+
+.sarkisian-letter {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: sarkisianReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sarkisian-rule {
+  transform-origin: center;
+  transform: scaleX(0);
+  opacity: 0;
+  animation: sarkisianRule 0.65s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--intro) + 0.85s) forwards;
+}
+
+.sarkisian-sub {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: sarkisianReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--intro) + 0.98s) forwards;
+}
+
+.sarkisian-float {
+  animation: sarkisianFloat 6s ease-in-out infinite;
+}
+
+@keyframes sarkisianDraw { to { stroke-dashoffset: 0; } }
+
+@keyframes sarkisianFlourish {
+  from { stroke-dashoffset: 1; opacity: 0.2; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes sarkisianShimmer {
+  0% { stroke-dashoffset: 0.16; opacity: 0; }
+  20% { opacity: 0.9; }
+  75% { opacity: 0.9; }
+  100% { stroke-dashoffset: -1; opacity: 0; }
+}
+
+@keyframes sarkisianReveal { to { opacity: 1; transform: translateY(0); } }
+
+@keyframes sarkisianRule { to { transform: scaleX(1); opacity: 1; } }
+
+@keyframes sarkisianFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sarkisian-draw-main,
+  .sarkisian-draw-flourish,
+  .sarkisian-letter,
+  .sarkisian-rule,
+  .sarkisian-sub,
+  .sarkisian-float {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .sarkisian-shimmer { display: none; }
+}
+
+/* Переходи по якорях (#booking, #services…) не ховаються під фіксованим navbar */
+html { scroll-padding-top: 7rem; }
