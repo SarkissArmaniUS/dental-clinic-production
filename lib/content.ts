@@ -1,5 +1,8 @@
 // Site content per language. Keys (concern names, FAQ categories) are Ukrainian because they go into requests.
 import type { Locale } from "./i18n";
+import { fr as frData } from "./translations/fr";
+import { de as deData } from "./translations/de";
+import { it as itData } from "./translations/it";
 
 export interface Service { title: string; icon: string; concern: string; text: string }
 export interface Step { title: string; text: string }
@@ -117,4 +120,4 @@ const en: Content = {
   ],
 };
 
-export const content: Record<Locale, Content> = { uk, en };
+export const content: Record<Locale, Content> = { uk, en, fr: frData.content, de: deData.content, it: itData.content };

@@ -44,7 +44,7 @@ export default function Header({ locale }: { locale: Locale }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <LangSwitch locale={locale} />
+          <div className="hidden sm:block"><LangSwitch locale={locale} /></div>
           <ThemeToggle locale={locale} />
           <a href="#booking" data-magnetic className="whitespace-nowrap rounded-full bg-btn px-5 py-2.5 text-sm font-semibold text-btnfg transition-colors hover:bg-hover">{t.book}<span className="hidden lg:inline">{t.bookOnline}</span></a>
           <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={t.menu} className="grid size-10 place-items-center rounded-full border border-white/20 lg:hidden">
@@ -57,6 +57,7 @@ export default function Header({ locale }: { locale: Locale }) {
           {links.map(([h, t]) => (
             <a key={h} href={h} onClick={() => setOpen(false)} className="rounded-2xl px-4 py-3 text-lg hover:bg-white/10">{t}</a>
           ))}
+          <div className="mt-2 flex justify-center sm:hidden"><LangSwitch locale={locale} /></div>
         </nav>
       )}
     </header>

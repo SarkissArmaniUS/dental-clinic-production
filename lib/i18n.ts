@@ -1,6 +1,10 @@
 // UI strings. Ukrainian is the /uk version, English is the root (/).
-export type Locale = "uk" | "en";
-export const LOCALES: Locale[] = ["uk", "en"];
+import { fr as frData } from "./translations/fr";
+import { de as deData } from "./translations/de";
+import { it as itData } from "./translations/it";
+
+export type Locale = "uk" | "en" | "fr" | "de" | "it";
+export const LOCALES: Locale[] = ["en", "uk", "fr", "de", "it"];
 
 const uk = {
   logoAlt: "Логотип Sarkisian Dental Clinic",
@@ -31,10 +35,10 @@ const uk = {
   bookCta: "Записатися",
   concernQ: "Що вас турбує?",
   concernHint: "Натисніть «Інше», щоб написати свій коментар.",
-  statA: "напрямків лікування",
+  statA: "напрямки лікування",
   statB: "в одній клініці",
   statC: "план і вартість",
-  statD: "до початку лікування",
+  statD: "до лікування",
   downAria: "Вниз до послуг",
   onlineTitle: "Запис онлайн",
   onlineSub: "Відповімо протягом дня",
@@ -142,7 +146,7 @@ const uk = {
   dateLabel: (wd: string, day: number, month: string, period: string) => `${wd}, ${day} ${month}${period ? " · " + period : ""}`,
 };
 
-type UI = typeof uk;
+export type UI = typeof uk;
 
 const en: UI = {
   logoAlt: "Sarkisian Dental Clinic logo",
@@ -281,4 +285,13 @@ const en: UI = {
   dateLabel: (wd: string, day: number, month: string, period: string) => `${wd}, ${month} ${day}${period ? " · " + period : ""}`,
 };
 
-export const ui: Record<Locale, UI> = { uk, en };
+export const ui: Record<Locale, UI> = { uk, en, fr: frData.ui, de: deData.ui, it: itData.ui };
+
+// Per-language URLs, labels and small UI bits that differ by locale
+export const localeMeta: Record<Locale, { label: string; hreflang: string; path: string; servicesPath: string; ogLocale: string; more: string; back: string; region: string }> = {
+  en: { label: "EN", hreflang: "en-US", path: "/", servicesPath: "/services", ogLocale: "en_US", more: "Learn more", back: "← All services", region: "Poltava Oblast" },
+  uk: { label: "UA", hreflang: "uk-UA", path: "/uk", servicesPath: "/uk/poslugy", ogLocale: "uk_UA", more: "Детальніше", back: "← Усі послуги", region: "Полтавська область" },
+  fr: { label: "FR", hreflang: "fr-FR", path: "/fr", servicesPath: "/fr/services", ogLocale: "fr_FR", more: "En savoir plus", back: "← Tous les soins", region: "Oblast de Poltava" },
+  de: { label: "DE", hreflang: "de-DE", path: "/de", servicesPath: "/de/leistungen", ogLocale: "de_DE", more: "Mehr erfahren", back: "← Alle Leistungen", region: "Oblast Poltawa" },
+  it: { label: "IT", hreflang: "it-IT", path: "/it", servicesPath: "/it/servizi", ogLocale: "it_IT", more: "Scopri di più", back: "← Tutti i trattamenti", region: "Oblast di Poltava" },
+};

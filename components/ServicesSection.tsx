@@ -1,7 +1,7 @@
 import Link from "next/link";
 import ServiceCta from "@/components/ServiceCta";
 import { serviceSlugs, servicesBase } from "@/lib/services";
-import type { Locale } from "@/lib/i18n";
+import { localeMeta, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/i18n";
 import { content } from "@/lib/content";
 
@@ -23,7 +23,7 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
   const t = ui[locale];
   const services = content[locale].services;
   return (
-    <section id="services" className="relative z-20 mx-3 -mt-20 rounded-[2.5rem] bg-paper pb-24 pt-[35rem] sm:pt-[24rem] lg:pt-48">
+    <section id="services" className="relative z-20 mx-3 -mt-20 rounded-[2.5rem] bg-paper pb-24 pt-[32rem] sm:pt-[24rem] lg:pt-48">
       <div className="mx-auto max-w-6xl px-5">
         <p data-reveal className="text-sm font-medium text-tide">{t.servicesEyebrow}</p>
         <h2 data-reveal className="mt-2 font-display text-4xl font-bold tracking-[-0.04em] sm:text-6xl">{t.servicesH2a} <span className="text-tide">{t.servicesH2b}</span></h2>
@@ -40,7 +40,7 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
                 <h3 className="mt-6 font-display text-2xl font-bold leading-tight tracking-tight">{s.title}</h3>
                 <p className="mt-2 flex-1 text-fg/65">{s.text}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-2"><ServiceCta concern={s.concern} locale={locale} />
-                <Link href={`${servicesBase[locale]}/${serviceSlugs[locale][s.icon]}`} className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-fg/80 ring-1 ring-fg/20 transition hover:text-tide hover:ring-tide">{locale === "uk" ? "Детальніше" : "Learn more"}</Link>
+                <Link href={`${servicesBase[locale]}/${serviceSlugs[locale][s.icon]}`} className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-fg/80 ring-1 ring-fg/20 transition hover:text-tide hover:ring-tide">{localeMeta[locale].more}</Link>
                 </div>
               </div>
             </li>

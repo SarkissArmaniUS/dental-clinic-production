@@ -1,41 +1,52 @@
 import { describe, expect, it } from "vitest";
 import { content } from "@/lib/content";
-import { ui } from "@/lib/i18n";
+import { LOCALES, ui } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
-// stored form values (concerns, topics, periods, FAQ categories) must match in both languages
+// Stored form values (concerns, topics, periods, FAQ categories) must match in all languages
 const keysOf = (pairs: string[][]) => pairs.map(([value]) => value);
+const base = "en";
 
 describe("UI strings", () => {
-  it("uk and en define the same keys", () => {
-    expect(Object.keys(ui.en).sort()).toEqual(Object.keys(ui.uk).sort());
-  });
-
-  it("list-like strings have the same length in both locales", () => {
-    for (const key of ["areas", "monthsNom", "monthsGen", "weekdaysCal", "weekdaysShort", "topics", "periods"] as const) {
-      expect(ui.en[key].length, key).toBe(ui.uk[key].length);
+  it("every locale defines the same keys as the base locale", () => {
+    for (const locale of LOCALES) {
+      expect(Object.keys(ui[locale]).sort(), locale).toEqual(Object.keys(ui[base]).sort());
     }
   });
 
-  it("stored topic and period values are identical", () => {
-    expect(keysOf(ui.en.topics)).toEqual(keysOf(ui.uk.topics));
-    expect(keysOf(ui.en.periods)).toEqual(keysOf(ui.uk.periods));
+  it("list-like strings have the same length in every locale", () => {
+    for (const key of ["areas", "monthsNom", "monthsGen", "weekdaysCal", "weekdaysShort", "topics", "periods"] as const) {
+      for (const locale of LOCALES) {
+        expect(ui[locale][key].length, `${locale}.${key}`).toBe(ui[base][key].length);
+      }
+    }
+  });
+
+  it("stored topic and period values are identical in every locale", () => {
+    for (const locale of LOCALES) {
+      expect(keysOf(ui[locale].topics), locale).toEqual(keysOf(ui[base].topics));
+      expect(keysOf(ui[locale].periods), locale).toEqual(keysOf(ui[base].periods));
+    }
   });
 });
 
 describe("content", () => {
-  it("services and steps have the same count in both locales", () => {
-    expect(content.en.services.length).toBe(content.uk.services.length);
-    expect(content.en.steps.length).toBe(content.uk.steps.length);
+  it("services and steps have the same count in every locale", () => {
+    for (const locale of LOCALES) {
+      expect(content[locale].services.length, locale).toBe(content[base].services.length);
+      expect(content[locale].steps.length, locale).toBe(content[base].steps.length);
+    }
   });
 
-  it("concern values and FAQ category keys are identical", () => {
-    expect(keysOf(content.en.concerns)).toEqual(keysOf(content.uk.concerns));
-    expect(keysOf(content.en.faqCats)).toEqual(keysOf(content.uk.faqCats));
+  it("concern values and FAQ category keys are identical in every locale", () => {
+    for (const locale of LOCALES) {
+      expect(keysOf(content[locale].concerns), locale).toEqual(keysOf(content[base].concerns));
+      expect(keysOf(content[locale].faqCats), locale).toEqual(keysOf(content[base].faqCats));
+    }
   });
 
   it("every FAQ item belongs to an existing category", () => {
-    for (const locale of ["uk", "en"] as const) {
+    for (const locale of LOCALES) {
       const cats = keysOf(content[locale].faqCats);
       for (const item of content[locale].faq) {
         expect(cats, item.q).toContain(item.cat);
@@ -43,12 +54,11 @@ describe("content", () => {
     }
   });
 
-  it("FAQ has the same number of questions in both locales", () => {
-    expect(content.en.faq.length).toBe(content.uk.faq.length);
-  });
-
-  it("team has the same number of members in both locales", () => {
-    expect(content.en.team.length).toBe(content.uk.team.length);
+  it("FAQ, team and service counts match in every locale", () => {
+    for (const locale of LOCALES) {
+      expect(content[locale].faq.length, locale).toBe(content[base].faq.length);
+      expect(content[locale].team.length, locale).toBe(content[base].team.length);
+    }
   });
 });
 

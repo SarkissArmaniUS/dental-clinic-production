@@ -18,9 +18,9 @@ export const metadata: Metadata = {
   keywords: ["стоматологія Полтава", "стоматолог Полтава", "імплантація зубів Полтава", "лікування карієсу Полтава", "відбілювання зубів Полтава", "дитяча стоматологія Полтава"],
   alternates: {
     canonical: "/uk",
-    languages: { "en-US": "/", "uk-UA": "/uk", "x-default": "/" },
+    languages: { "en-US": "/", "uk-UA": "/uk", "fr-FR": "/fr", "de-DE": "/de", "it-IT": "/it", "x-default": "/" },
   },
-  openGraph: { type: "website", locale: "uk_UA", alternateLocale: ["en_US"], url: "/uk", siteName: site.name, title, description, images: [{ url: "/logo.png", width: 512, height: 512, alt: "Sarkisian Dental Clinic" }] },
+  openGraph: { type: "website", locale: "uk_UA", alternateLocale: ["en_US", "fr_FR", "de_DE", "it_IT"], url: "/uk", siteName: site.name, title, description, images: [{ url: "/logo.png", width: 512, height: 512, alt: "Sarkisian Dental Clinic" }] },
   twitter: { card: "summary", title, description, images: ["/logo.png"] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };

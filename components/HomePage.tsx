@@ -81,7 +81,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 z-30 translate-y-[calc(100%-9.75rem)] lg:translate-y-[calc(60%-5.75rem)]"><div className="mx-auto max-w-6xl px-5"><BookingForm locale={locale} /></div></div>
+      <div className="absolute inset-x-0 bottom-0 z-30 translate-y-[calc(100%-6rem)] lg:translate-y-[calc(60%-5.75rem)]"><div className="mx-auto max-w-6xl px-5"><BookingForm locale={locale} /></div></div>
       </div>
 
       <main>

@@ -19,9 +19,33 @@ export const serviceSlugs: Record<Locale, Record<string, string>> = {
     whitening: "teeth-whitening",
     kids: "pediatric-dentistry",
   },
+  fr: {
+    caries: "traitement-caries",
+    implant: "implants-dentaires",
+    crown: "protheses-dentaires",
+    clean: "hygiene-professionnelle",
+    whitening: "blanchiment-dentaire",
+    kids: "dentisterie-pediatrique",
+  },
+  de: {
+    caries: "kariesbehandlung",
+    implant: "zahnimplantate",
+    crown: "zahnprothetik",
+    clean: "professionelle-zahnreinigung",
+    whitening: "zahnaufhellung",
+    kids: "kinderzahnheilkunde",
+  },
+  it: {
+    caries: "cura-carie",
+    implant: "impianti-dentali",
+    crown: "protesi-dentali",
+    clean: "igiene-professionale",
+    whitening: "sbiancamento-dentale",
+    kids: "odontoiatria-pediatrica",
+  },
 };
 
-export const servicesBase: Record<Locale, string> = { uk: "/uk/poslugy", en: "/services" };
+export const servicesBase: Record<Locale, string> = { en: "/services", uk: "/uk/poslugy", fr: "/fr/services", de: "/de/leistungen", it: "/it/servizi" };
 
 export function servicePages(locale: Locale) {
   return content[locale].services.map((service) => ({ slug: serviceSlugs[locale][service.icon], service }));
